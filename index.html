@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember Coffee | Slow mornings, honest coffee</title>
+<meta name="description" content="Ember Coffee is a small neighborhood cafe serving carefully roasted coffee and fresh pastries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f6efe4;
+  --cream-dark: #ece1d0;
+  --brown: #2e1f17;
+  --brown-soft: #5a4538;
+  --copper: #b86a3c;
+  --copper-dark: #9a5429;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.7;
+}
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1.1; }
+
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 6%;
+  transition: background .4s, padding .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(246,239,228,.95);
+  backdrop-filter: blur(8px);
+  padding: 14px 6%;
+  box-shadow: 0 1px 0 rgba(46,31,23,.08);
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--cream); letter-spacing: .5px; transition: color .4s; }
+nav.scrolled .logo { color: var(--brown); }
+.logo span { color: var(--copper); }
+nav ul { display: flex; gap: 34px; list-style: none; }
+nav a { text-decoration: none; color: var(--cream); font-size: .9rem; letter-spacing: 1.5px; text-transform: uppercase; transition: color .3s; }
+nav.scrolled a { color: var(--brown); }
+nav a:hover { color: var(--copper); }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 0 6%;
+  color: var(--cream);
+  background:
+    linear-gradient(rgba(30,18,12,.62), rgba(30,18,12,.72)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+}
+.hero-inner { max-width: 820px; animation: rise 1.4s ease both; }
+.hero small { display: block; letter-spacing: 6px; text-transform: uppercase; font-size: .8rem; color: var(--copper); margin-bottom: 26px; }
+.hero h1 { font-size: clamp(3rem, 8vw, 6.2rem); margin-bottom: 26px; }
+.hero p { font-size: 1.15rem; max-width: 520px; margin: 0 auto 42px; opacity: .9; }
+.btn {
+  display: inline-block; padding: 16px 38px;
+  background: var(--copper); color: #fff; text-decoration: none;
+  letter-spacing: 2px; text-transform: uppercase; font-size: .82rem; font-weight: 400;
+  transition: background .3s, transform .3s;
+}
+.btn:hover { background: var(--copper-dark); transform: translateY(-3px); }
+.btn.ghost { background: transparent; border: 1px solid var(--cream); margin-left: 14px; }
+.btn.ghost:hover { background: var(--cream); color: var(--brown); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* Sections */
+section { padding: 130px 6%; }
+.container { max-width: 1150px; margin: 0 auto; }
+.eyebrow { display: block; letter-spacing: 5px; text-transform: uppercase; font-size: .75rem; color: var(--copper); margin-bottom: 18px; }
+h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); margin-bottom: 28px; }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about img { width: 100%; height: 520px; object-fit: cover; }
+.about p { color: var(--brown-soft); margin-bottom: 20px; font-size: 1.05rem; }
+.stats { display: flex; gap: 50px; margin-top: 36px; }
+.stats div strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; color: var(--copper); font-weight: 500; }
+.stats div span { font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-soft); }
+
+/* Menu */
+.menu-section { background: var(--brown); color: var(--cream); }
+.menu-section h2 { text-align: center; }
+.menu-section .eyebrow { text-align: center; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 90px; margin-top: 60px; }
+.menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 22px 0; border-bottom: 1px solid rgba(246,239,228,.14); }
+.menu-item h3 { font-size: 1.6rem; margin-bottom: 4px; }
+.menu-item p { font-size: .9rem; opacity: .65; }
+.menu-item .price { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--copper); white-space: nowrap; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 60px; }
+.gallery img { width: 100%; height: 340px; object-fit: cover; transition: transform .6s; }
+.gallery .frame { overflow: hidden; }
+.gallery .frame:hover img { transform: scale(1.08); }
+
+/* Visit */
+.visit { background: var(--cream-dark); }
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.visit h3 { font-size: 1.7rem; margin-bottom: 10px; }
+.visit p { color: var(--brown-soft); margin-bottom: 28px; }
+form { display: grid; gap: 16px; }
+input, textarea {
+  width: 100%; padding: 16px 18px;
+  background: var(--cream); border: 1px solid rgba(46,31,23,.2);
+  font-family: inherit; font-size: 1rem; color: var(--brown);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--copper); }
+textarea { min-height: 130px; resize: vertical; }
+button.btn { border: none; cursor: pointer; font-family: inherit; }
+
+/* Footer */
+footer { background: var(--brown); color: var(--cream); text-align: center; padding: 50px 6%; font-size: .85rem; letter-spacing: 1px; opacity: .95; }
+footer .logo { color: var(--cream); display: block; margin-bottom: 10px; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  nav ul { display: none; }
+  section { padding: 90px 6%; }
+  .about, .visit-grid, .menu-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gallery { grid-template-columns: 1fr; }
+  .about img { height: 360px; }
+  .btn.ghost { margin: 14px 0 0 0; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">Ember<span>.</span></div>
+  <ul>
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <small>Neighborhood Coffee House</small>
+    <h1>Slow mornings, honest coffee.</h1>
+    <p>Small-batch roasted beans, pastries baked at dawn, and a warm corner waiting for you.</p>
+    <a href="#menu" class="btn">See the menu</a>
+    <a href="#visit" class="btn ghost">Find us</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container about">
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80" alt="Barista pouring coffee">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2>Roasted with patience, served with care.</h2>
+      <p>Ember started with one small roaster and a simple idea: coffee should taste like someone cared about it. We work directly with growers and roast every week in small batches.</p>
+      <p>Whether you stay for an hour with a book or grab a cup on the way to work, this place is yours.</p>
+      <div class="stats">
+        <div><strong>12</strong><span>Origins</span></div>
+        <div><strong>6am</strong><span>Doors open</span></div>
+        <div><strong>100%</strong><span>Fresh baked</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="container">
+    <span class="eyebrow reveal">What we serve</span>
+    <h2 class="reveal">The Menu</h2>
+    <div class="menu-grid reveal">
+      <div class="menu-item"><div><h3>Espresso</h3><p>Rich, dark, double shot</p></div><div class="price">$3.50</div></div>
+      <div class="menu-item"><div><h3>Flat White</h3><p>Velvety milk, bold espresso</p></div><div class="price">$4.80</div></div>
+      <div class="menu-item"><div><h3>Ember Latte</h3><p>Brown sugar, cinnamon, oat milk</p></div><div class="price">$5.50</div></div>
+      <div class="menu-item"><div><h3>Pour Over</h3><p>Single origin, brewed to order</p></div><div class="price">$5.00</div></div>
+      <div class="menu-item"><div><h3>Butter Croissant</h3><p>Baked every morning</p></div><div class="price">$4.20</div></div>
+      <div class="menu-item"><div><h3>Almond Cake</h3><p>Soft, nutty, lightly sweet</p></div><div class="price">$5.20</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <span class="eyebrow reveal">Inside Ember</span>
+    <h2 class="reveal">A place to slow down.</h2>
+    <div class="gallery reveal">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80" alt="Coffee beans"></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Latte art"></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe interior"></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="container visit-grid">
+    <div class="reveal">
+      <span class="eyebrow">Visit us</span>
+      <h2>Come say hello.</h2>
+      <h3>Address</h3>
+      <p>24 Maple Street<br>Your City, 10001</p>
+      <h3>Hours</h3>
+      <p>Monday to Friday, 6am to 7pm<br>Saturday and Sunday, 7am to 5pm</p>
+      <h3>Contact</h3>
+      <p>warsj9195@gmail.com</p>
+    </div>
+    <div class="reveal">
+      <form onsubmit="event.preventDefault(); alert('Thank you! This is a demo form.');">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">Ember<span>.</span></span>
+  &copy; 2026 Ember Coffee. Website designed by Waris Web, warsj9195@gmail.com
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
